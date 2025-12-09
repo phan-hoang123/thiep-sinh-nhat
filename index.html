@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Gửi Cậu 🎀</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Patrick+Hand&family=Quicksand:wght@400;600&family=Courier+Prime:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Mali:wght@400;700&family=Patrick+Hand&family=Quicksand:wght@400;600&family=Courier+Prime:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -32,16 +32,12 @@
             color: var(--text-color);
         }
 
-        #canvas-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        #canvas-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;}
 
-        /* --- LOGIN VIEW (ĐÃ SỬA: Thêm flex để căn giữa tuyệt đối) --- */
+        /* --- LOGIN VIEW --- */
         #login-view { 
-            position: fixed; /* Ghim chặt vào màn hình */
-            top: 0; left: 0; width: 100%; height: 100%; /* Phủ kín màn hình */
-            display: flex; /* Bật chế độ căn giữa */
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
             transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
             z-index: 20; 
         }
@@ -114,7 +110,23 @@
             font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--primary);
             text-align: center; margin-bottom: 20px; text-shadow: 2px 2px 0px #fff;
         }
-        .typewriter-text { font-size: 1.15rem; line-height: 1.8; font-family: 'Quicksand', sans-serif; white-space: pre-wrap; flex-grow: 1; }
+        
+        /* ĐÃ SỬA: FONT MALI ĐẸP HƠN & HIỆU ỨNG CON TRỎ */
+        .typewriter-text { 
+            font-size: 1.2rem; /* To hơn xíu cho dễ đọc */
+            line-height: 1.6; 
+            font-family: 'Mali', cursive; /* Font chữ viết tay cute */
+            white-space: pre-wrap; 
+            flex-grow: 1; 
+            color: #444;
+        }
+        /* Hiệu ứng con trỏ nhấp nháy */
+        .cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: var(--primary);
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
         
         /* PAGE 2: GÓC TIÊN TRI */
         .mystery-container {
@@ -251,46 +263,19 @@
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-        /* Mobile Responsive - ĐÃ SỬA ĐỂ KHÔNG BỊ KHUẤT DƯỚI */
+        /* Mobile Responsive */
         @media (max-width: 768px) {
-            .card-container {
-                height: 90vh; /* Tăng chiều cao lên chút */
-                padding: 15px;
-                display: block; /* Chuyển sang block để dễ cuộn */
-                overflow-y: auto; /* CHO PHÉP CUỘN DỌC TRONG KHUNG */
-            }
-
-            .content-grid {
-                grid-template-columns: 1fr;
-                grid-template-rows: auto 1fr;
-                gap: 20px;
-                height: auto; /* Không cố định height nữa */
-            }
-
+            .card-container { height: 90vh; padding: 15px; display: block; overflow-y: auto; }
+            .content-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 20px; height: auto; }
             .left-col { flex-direction: row; gap: 10px; margin-bottom: 20px; }
             .music-card { padding: 10px; flex: 1; }
             .disk { width: 60px; height: 60px; }
             .cute-gif-container { flex: 1; width: auto; }
             .cute-gif { width: 90px; }
-
-            .right-col {
-                height: auto; /* Để nó tự dãn theo nội dung */
-                min-height: 300px;
-            }
-
-            /* Fix lỗi che nút ở Page 2 và 3 */
-            .mystery-container, .voucher-grid {
-                height: auto !important; /* Bỏ chiều cao cố định */
-                overflow: visible; /* Bỏ cuộn riêng, dùng cuộn chung của card */
-                margin-bottom: 20px;
-            }
-            
-            .mystery-box { width: 45%; height: 120px; } /* Cho 2 hộp 1 hàng */
-            
-            .nav-btn-container {
-                margin-top: 10px;
-                padding-bottom: 30px; /* Thêm khoảng trống dưới cùng để không bị sát đáy */
-            }
+            .right-col { height: auto; min-height: 300px; }
+            .mystery-container, .voucher-grid { height: auto !important; overflow: visible; margin-bottom: 20px; }
+            .mystery-box { width: 45%; height: 120px; }
+            .nav-btn-container { margin-top: 10px; padding-bottom: 30px; }
         }
     </style>
 </head>
@@ -331,7 +316,7 @@
                 
                 <div class="right-col">
                     <h1 class="letter-title">Happy Birthday!</h1>
-                    <div class="typewriter-text" id="typewriter"></div>
+                    <div class="typewriter-text cursor" id="typewriter"></div>
                     <div class="nav-btn-container">
                         <button class="nav-btn" onclick="switchPage(2)">Tiếp theo >></button>
                     </div>
@@ -448,12 +433,56 @@
 
         window.addEventListener('load', () => {
             loadSavedState();
+            initBalloons();
             setTimeout(() => {
                 const loader = document.getElementById('loader');
                 loader.style.opacity = '0';
                 setTimeout(() => { loader.style.display = 'none'; }, 1000);
             }, 1500);
         });
+
+        // --- HIỆU ỨNG BÓNG BAY ---
+        function initBalloons() {
+            const canvas = document.getElementById("canvas-bg");
+            const ctx = canvas.getContext("2d");
+            let particles = [];
+            
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height + Math.random() * 100;
+                    this.speed = 0.5 + Math.random() * 1.5;
+                    this.radius = 5 + Math.random() * 10;
+                    this.color = `rgba(255, ${150 + Math.random() * 50}, ${180 + Math.random() * 50}, ${0.3 + Math.random() * 0.4})`;
+                }
+                update() {
+                    this.y -= this.speed;
+                    this.x += Math.sin(this.y / 50) * 0.5;
+                    if (this.y < -50) { 
+                        this.y = canvas.height + 50;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.closePath();
+                }
+            }
+            for (let i = 0; i < 30; i++) particles.push(new Particle());
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
 
         // --- MAIN LOGIC ---
         function checkAccess() {
@@ -510,7 +539,11 @@
             const target = document.getElementById('typewriter');
             target.innerHTML = ""; i = 0;
             function type() {
-                if (i < txt.length) { target.innerHTML += txt.charAt(i) === '\n' ? '<br>' : txt.charAt(i); i++; setTimeout(type, 50); }
+                if (i < txt.length) { 
+                    target.innerHTML += txt.charAt(i) === '\n' ? '<br>' : txt.charAt(i); 
+                    i++; 
+                    setTimeout(type, 75); // <--- TỐC ĐỘ CHUẨN (75ms)
+                }
             }
             type();
         }

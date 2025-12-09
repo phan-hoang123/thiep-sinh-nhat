@@ -241,14 +241,46 @@
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
+        /* Mobile Responsive - ĐÃ SỬA ĐỂ KHÔNG BỊ KHUẤT DƯỚI */
         @media (max-width: 768px) {
-            .content-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 10px; }
-            .left-col { flex-direction: row; }
-            .music-card { padding: 10px; } 
+            .card-container {
+                height: 90vh; /* Tăng chiều cao lên chút */
+                padding: 15px;
+                display: block; /* Chuyển sang block để dễ cuộn */
+                overflow-y: auto; /* CHO PHÉP CUỘN DỌC TRONG KHUNG */
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+                gap: 20px;
+                height: auto; /* Không cố định height nữa */
+            }
+
+            .left-col { flex-direction: row; gap: 10px; margin-bottom: 20px; }
+            .music-card { padding: 10px; flex: 1; }
             .disk { width: 60px; height: 60px; }
-            .cute-gif { width: 100px; }
-            .card-container { padding: 10px; height: 95vh; }
-            .letter-title { font-size: 2.2rem; }
+            .cute-gif-container { flex: 1; width: auto; }
+            .cute-gif { width: 90px; }
+
+            .right-col {
+                height: auto; /* Để nó tự dãn theo nội dung */
+                min-height: 300px;
+            }
+
+            /* Fix lỗi che nút ở Page 2 và 3 */
+            .mystery-container, .voucher-grid {
+                height: auto !important; /* Bỏ chiều cao cố định */
+                overflow: visible; /* Bỏ cuộn riêng, dùng cuộn chung của card */
+                margin-bottom: 20px;
+            }
+            
+            .mystery-box { width: 45%; height: 120px; } /* Cho 2 hộp 1 hàng */
+            
+            .nav-btn-container {
+                margin-top: 10px;
+                padding-bottom: 30px; /* Thêm khoảng trống dưới cùng để không bị sát đáy */
+            }
         }
     </style>
 </head>
